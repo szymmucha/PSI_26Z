@@ -20,3 +20,21 @@ def udp_recv(sock: socket.socket) -> tuple[bytes, tuple[str, int]]:
 
 def udp_send(sock: socket.socket, address: tuple[str, int], data: bytes) -> None:
     sock.sendto(data, address)
+
+def parse_message(data: bytes) -> tuple[int, int, bytes] | None:
+    try:
+        timestamp, sequence, payload = data.split(b'|', 2)
+
+        timestamp = int(timestamp)
+        sequence = int(sequence)
+
+        return timestamp, sequence, payload
+    except (ValueError, TypeError) as e:
+        return None
+
+def verify_message(timestamp, sequence, payload) -> bool:
+
+    if timestamp < 0 or sequence < 0:
+        return False
+
+    return True

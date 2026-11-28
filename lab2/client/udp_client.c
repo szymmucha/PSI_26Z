@@ -7,6 +7,7 @@
 #include <sys/types.h>
 #include <sys/socket.h>
 #include <netinet/in.h>
+#include <time.h>
 
 int udp_client_start(const char* server_ip, int port) {
     int sock = socket(AF_INET, SOCK_DGRAM, 0);
@@ -70,4 +71,22 @@ int udp_recv(int sock, size_t buffer_size, void* buffer) {
     }
 
     return size;
+}
+
+size_t prepare_message(size_t buffer_size, void* buffer, int sequence) {
+    int header_len = snprintf(buffer, buffer_size, "%ld|%d|",(int)time(NULL) ,sequence);
+
+    if(header_len < 0){
+        printf("Error writing to buffer");
+        return -1;
+    }
+
+    if((size_t)header_len > buffer_size){
+        printf("Header is bigger than the buffer");
+        return -1;
+    }
+
+    memset((char*)buffer + header_len, 'j', buffer_size - header_len);
+
+    return buffer_size;
 }
