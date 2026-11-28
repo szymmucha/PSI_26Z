@@ -10,8 +10,12 @@ def main():
     while good_message:
         data, address = udp_recv(sock)
 
-        good_message = verify_message(data)
-        udp_send(sock, address, RESPONSE_MESSAGE)
+        timestamp, sequence, payload = parse_message(data)
+        good_message = verify_message(timestamp, sequence, payload)
+
+        response_message = f"{RESPONSE_MESSAGE}|{sequence}"
+        response_message = response_message.encode("utf-8")
+        udp_send(sock, address, response_message)
 
 if __name__ == "__main__":
     main()

@@ -1,7 +1,7 @@
 import socket
 import sys
 
-HOST="127.0.0.1"
+HOST="0.0.0.0"
 BUFSIZE = 65535 #max size of ipv4 packet
 RECV_CHAR = 'j'
 
