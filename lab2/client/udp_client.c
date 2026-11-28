@@ -1,4 +1,3 @@
-#include "tcp_client.h"
 #include <arpa/inet.h>
 #include <errno.h>
 #include <stdio.h>
@@ -8,12 +7,24 @@
 #include <sys/socket.h>
 #include <netinet/in.h>
 #include <time.h>
+#include <sys/time.h>
 
-int udp_client_start(const char* server_ip, int port) {
+int udp_client_start(const char* server_ip, int port, time_t timeout_s) {
     int sock = socket(AF_INET, SOCK_DGRAM, 0);
     if (sock == -1) {
         perror("opening datagram socket");
-        exit(1);
+        return -1;
+    }
+
+    struct timeval timeout;
+    timeout.tv_sec = timeout_s;
+    timeout.tv_usec = 0;
+
+
+    if (setsockopt(sock, SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout)) < 0){
+        perror("Error setting timeout for socket.");
+        close(sock);
+        return -1;
     }
 
     struct sockaddr_in server;
@@ -24,14 +35,14 @@ int udp_client_start(const char* server_ip, int port) {
 
     if (inet_pton(AF_INET, server_ip, &server.sin_addr) <= 0) {
         printf("Error converting IP to binary network format");
-        close(sockfd);
+        close(sock);
         return -1;
     }
 
     //using connect to remember the server address
-    if (connect(sockfd, (struct sockaddr*)&server, sizeof(server)) == -1) {
+    if (connect(sock, (struct sockaddr*)&server, sizeof(server)) == -1) {
         perror("Error in UDP connect");
-        close(sockfd);
+        close(sock);
         return -1;
     }
 
@@ -73,8 +84,8 @@ int udp_recv(int sock, size_t buffer_size, void* buffer) {
     return size;
 }
 
-size_t prepare_message(size_t buffer_size, void* buffer, int sequence) {
-    int header_len = snprintf(buffer, buffer_size, "%ld|%d|",(int)time(NULL) ,sequence);
+int prepare_message(size_t buffer_size, void* buffer, int sequence) {
+    int header_len = snprintf(buffer, buffer_size, "%d|%d|",(int)time(NULL) ,sequence);
 
     if(header_len < 0){
         printf("Error writing to buffer");
@@ -88,5 +99,5 @@ size_t prepare_message(size_t buffer_size, void* buffer, int sequence) {
 
     memset((char*)buffer + header_len, 'j', buffer_size - header_len);
 
-    return buffer_size;
+    return 0;
 }

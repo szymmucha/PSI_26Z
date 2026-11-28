@@ -3,6 +3,7 @@ import sys
 
 HOST="127.0.0.1"
 BUFSIZE = 65535 #max size of ipv4 packet
+RECV_CHAR = 'j'
 
 def udp_server_start(port: int) -> socket.socket:
     sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
@@ -33,8 +34,11 @@ def parse_message(data: bytes) -> tuple[int, int, bytes] | None:
         return None
 
 def verify_message(timestamp, sequence, payload) -> bool:
-
     if timestamp < 0 or sequence < 0:
         return False
+
+    for byte in payload:
+        if byte != ord(RECV_CHAR):
+            return False
 
     return True
