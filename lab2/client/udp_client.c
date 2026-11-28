@@ -56,3 +56,18 @@ int udp_send(int sock, size_t buffer_size, const void* buffer) {
     }
     return 0;
 }
+
+int udp_recv(int sock, size_t buffer_size, void* buffer) {
+    ssize_t size;
+
+    do {
+    size = recv(sock, buffer, buffer_size, 0);
+    } while(size == -1 && errno == EINTR);
+
+    if (size == -1){
+        perror("Error recieving data");
+        return -1;
+    }
+
+    return size;
+}
