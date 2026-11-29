@@ -8,7 +8,7 @@
 
 ## Wersja i data ostatniej edycji
 
-- Wersja: 1.0.1
+- Wersja: 1.0.2
 - Data ostatniej edycji: 29.11.2026
 
 ## Treść zadania
@@ -39,7 +39,7 @@ Ze wzgledu na potrzebę przedstawienia zarówno wyników działania stopniowego 
 
 #### Tryb loop
 
-Tryb `loop` uruchamia pętle zwiększającą wielkość wysyłanego bufora o 100 zaczynając od wielkości zadanej przez parametr wywołania kontenera `BUF`. Po poprawnym wysłaniu datagramu i odebraniu odpowiedzi od serwera, klient loguje czas zmierzony od wysłania do odebrania wiadomości w formacie csv. Pojedynczy wpis wygląda w następujący sposób: `wielkość bufora;wielkość datagramu;czas`. Wielkość bufora jest wielkością wysyłanego po stronie klienta bufora danych, a wielkość datagramu bierze pod uwagę wielkość nagłówka UDP i jest równa wielkość bufora + 8.
+Tryb `loop` uruchamia pętle zwiększającą wysłany bufor o wielkość zadaną przez parametr `INCR`, zaczynając od wielkości zadanej przez parametr wywołania kontenera `BUF`. Po poprawnym wysłaniu datagramu i odebraniu odpowiedzi od serwera, klient loguje czas zmierzony od wysłania do odebrania wiadomości w formacie csv. Pojedynczy wpis wygląda w następujący sposób: `wielkość bufora;wielkość datagramu;czas`. Wielkość bufora jest wielkością wysyłanego po stronie klienta bufora danych, a wielkość datagramu bierze pod uwagę wielkość nagłówka UDP i jest równa wielkość bufora + 8.
 
 #### Tryb single
 
