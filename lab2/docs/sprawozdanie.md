@@ -46,6 +46,8 @@ Nie natrafiliśmy na żadne problemy podczas wykonywania zadania
 
 ### Wysyłanie datagramów z przyrastającą wielkością
 
-Test został przeprowadzany poprzez uruchomienie serwera i klienta poprzez polecenie `docker compose up --build`.
+Test został przeprowadzany poprzez uruchomienie serwera i klienta poprzez polecenie `docker compose up --build --no-log-prefix > data.txt 2>&1`. Wynik dziania został przekierowany do pliku data.txt w celu ułatwienia stworzenia wykresu na podstawie danych.
+
+Po poprawnym wysłaniu datagramu i odebraniu odpowiedzi od serwera, klient loguje czas zmierzony od wysłania do odebrania wiadomości w formacie: `wielkość bufora;czas`, gdzie wielkość bufora to wielkość wysłanego przez klienta datagramu.
 
 ### Eksperymentalne sprawdzenie maksymalnego rozmiaru datagramu

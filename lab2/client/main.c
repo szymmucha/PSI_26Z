@@ -14,6 +14,53 @@
 #define MAX_SIZE 70000
 #define TIMEOUT 10
 
+int send_recieve(int serverfd, void* response_buf, size_t msg_buffer_size, int sequence, double* delta_time) {
+    uint8_t *buf = malloc(msg_buffer_size);
+
+    if(delta_time == NULL) {
+        printf("Delta time cant be nullptr");
+        return -1;
+    }
+
+    if(buf == NULL){
+        perror("Failed to allocate buffer for message");
+        return -1;
+    }
+
+    int msg = prepare_message(msg_buffer_size, buf, sequence);
+    if(msg < 0){
+        printf("Failed to prepare message");
+        free(buf);
+        return -1;
+    }
+
+    struct timeval stop, start;
+    gettimeofday(&start, NULL);
+
+    if(udp_send(serverfd, msg_buffer_size, buf) < 0){
+        perror("Error when sending message");
+        free(buf);
+        return -1;
+    }
+
+    int receive = udp_recv(serverfd, RESPONSE_BUFSIZE, response_buf);
+
+    gettimeofday(&stop, NULL);
+
+
+    *delta_time = (stop.tv_sec - start.tv_sec) * 1000000 + stop.tv_usec - start.tv_usec;
+
+    if(receive < 0){
+        printf("Server responded with an invalid response");
+        return -1;
+    }
+
+    long recieved_sequence = parse_response(RESPONSE_BUFSIZE, response_buf);
+
+    free(buf);
+    return (recieved_sequence == (long)sequence);
+}
+
 int main(int argc, char *argv[])
 {
     const char* server_ip = argc >= 2 ? argv[1] : DEFAULT_IP;
@@ -35,43 +82,18 @@ int main(int argc, char *argv[])
         perror("Failed to allocate response buffer");
         return -1;
     }
+
     int sequence = 0;
-
+    double delta_time = 0;
     while(buffer_size <= MAX_SIZE){
-        uint8_t *buf = malloc(buffer_size);
-        if(buf == NULL){
-            perror("Failed to allocate buffer for message");
+        int valid_response = send_recieve(serverfd, response_buf, buffer_size, sequence, &delta_time);
+
+        if(valid_response < 0){
+            printf("Error in send and recieve\n");
             break;
         }
 
-        int msg = prepare_message(buffer_size, buf, sequence);
-        if(msg < 0){
-            printf("Failed to prepare message");
-            free(buf);
-            break;
-        }
-
-        if(udp_send(serverfd, buffer_size, buf) < 0){
-            perror("Error when sending message");
-            free(buf);
-            break;
-        }
-
-        int receive = udp_recv(serverfd, RESPONSE_BUFSIZE, response_buf);
-        if(receive < 0){
-            printf("Server responded with an invalid response");
-            break;
-        }
-
-        long recieved_sequence = parse_response(RESPONSE_BUFSIZE, response_buf);
-        if(recieved_sequence == (long)sequence) {
-        printf("Buffer of size %ld bytes: success\n", buffer_size);
-        } else {
-            printf("Buffer of size %ld bytes: failed\n", buffer_size);
-        }
-
-        free(buf);
-
+        printf("%ld;%f\n", buffer_size, delta_time);
         sequence++;
         buffer_size+=100;
 
@@ -79,5 +101,5 @@ int main(int argc, char *argv[])
 
     free(response_buf);
     close(serverfd);
-    printf("Ending client...");
+    printf("Ending client...\n");
 }
