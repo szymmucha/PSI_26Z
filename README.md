@@ -67,10 +67,22 @@ $env:BUF="200"
 docker compose up --build
 ```
 
-W przypadku braku podania argumentu `TASK` zostanie uruchomione zadanie wysyłające pojedynczy pakiet (`single`). Do uruchomienia kontenera można przekazać argumenty TASK, BUF, INCR, IP i PORT. W przypadku trybu `loop` `BUF` oznacza począkową wielkość bufora, od której ropoczonie działanie pętla. W przypadku trybu `loop` parametr `INCR` oznacza wielkość, o którą zwiększany jest bufor przy każdej iteracji, w trybie `single` parametr `INCR` nie ma znaczenia.
+#### Parametry wywołania
 
-Przykład:
+W przypadku braku podania argumentu `TASK` zostanie uruchomione zadanie wysyłające pojedynczy pakiet (`single`). Do uruchomienia kontenera można przekazać argumenty TASK, BUF, INCR, IP i PORT.
+
+| Parametr |                            loop                            |                                     single |
+| :------- | :--------------------------------------------------------: | -----------------------------------------: |
+| TASK     | "loop" - wywołanie pętli zwiększającej wielkość datagramów | "single" - wysłanie pojedynczego datagramu |
+| BUF      |              rozmiar bufora na początku pętli              |                rozmiar bufora w datagramie |
+| INCR     |           wielkość o jaką zwiekszany jest bufor            |                           nie ma znaczenia |
+| IP       |                          adres ip                          |                                   adres ip |
+| PORT     |                            port                            |                                       port |
+
+Przykłady:
 
 ```bash
 BUF=300 IP=172.21.31.2 PORT=8080 docker compose up --build
+TASK="loop" BUF=100 INCR=50 docker compose up --build
+TASK="single" BUF=5000 PORT=8080 docker compose up --build
 ```

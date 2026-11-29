@@ -1,5 +1,4 @@
 import socket
-import sys
 
 HOST="0.0.0.0"
 BUFSIZE = 70000
@@ -30,7 +29,7 @@ def parse_message(data: bytes) -> tuple[int, int, bytes] | None:
         sequence = int(sequence)
 
         return timestamp, sequence, payload
-    except (ValueError, TypeError) as e:
+    except (ValueError, TypeError):
         return None
 
 def verify_message(timestamp, sequence, payload) -> bool:

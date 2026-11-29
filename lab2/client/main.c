@@ -30,8 +30,8 @@ int send_recieve(int serverfd, void* response_buf, size_t msg_buffer_size, int s
         return -1;
     }
 
-    int msg = prepare_message(msg_buffer_size, buf, sequence);
-    if(msg < 0){
+    int err = prepare_message(msg_buffer_size, buf, sequence);
+    if(err < 0){
         printf("Failed to prepare message");
         free(buf);
         return -1;
