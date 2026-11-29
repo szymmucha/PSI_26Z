@@ -15,6 +15,7 @@
 #define MAX_SIZE 70000
 #define TIMEOUT 10
 #define DEFAULT_BUFSIZE 100
+#define DEFAULT_INCREMENT 100
 
 int send_recieve(int serverfd, void* response_buf, size_t msg_buffer_size, int sequence, double* delta_time) {
     uint8_t *buf = malloc(msg_buffer_size);
@@ -63,7 +64,7 @@ int send_recieve(int serverfd, void* response_buf, size_t msg_buffer_size, int s
     return (recieved_sequence == (long)sequence);
 }
 
-int increasing_buf_size_loop(int serverfd, void* response_buf, size_t start_size){
+int increasing_buf_size_loop(int serverfd, void* response_buf, size_t start_size, int increment){
 
     int sequence = 0;
     double delta_time = 0;
@@ -80,8 +81,9 @@ int increasing_buf_size_loop(int serverfd, void* response_buf, size_t start_size
 
         size_t datagram_size = start_size + 8;
         printf("%ld;%ld;%f\n", start_size, datagram_size, delta_time);
+        fflush(stdout);
         sequence++;
-        start_size+=100;
+        start_size+=increment;
 
     }
 
@@ -103,6 +105,7 @@ int single_datagram(int serverfd, void* response_buf, size_t buffer_size) {
     size_t datagram_size = buffer_size + 8;
     printf("Received valid response for payload: %ld B, datagram %ld B\n", buffer_size, datagram_size);
     printf("Response time: %f\n", delta_time);
+    fflush(stdout);
 
     return 0;
 }
@@ -111,8 +114,9 @@ int main(int argc, char *argv[])
 {
     char* bufsize_end;
     size_t buffer_size = argc >= 3 ? strtoumax(argv[2], &bufsize_end, 10) : DEFAULT_BUFSIZE;
-    const char* server_ip = argc >= 4 ? argv[3] : DEFAULT_IP;
-    int port = argc >= 5 ? atoi(argv[4]) : DEFAULT_PORT;
+    int increment = argc >=4 ? atoi(argv[3]) : DEFAULT_INCREMENT;
+    const char* server_ip = argc >= 5 ? argv[4] : DEFAULT_IP;
+    int port = argc >= 6 ? atoi(argv[5]) : DEFAULT_PORT;
 
     time_t timeout = 10;
 
@@ -132,7 +136,7 @@ int main(int argc, char *argv[])
     fflush(stdout);
 
     if(strcmp(argv[1], "loop") == 0){
-        increasing_buf_size_loop(serverfd, response_buf, buffer_size);
+        increasing_buf_size_loop(serverfd, response_buf, buffer_size, increment);
     }else{
         single_datagram(serverfd, response_buf, buffer_size);
     }

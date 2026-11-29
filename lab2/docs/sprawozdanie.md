@@ -35,7 +35,7 @@ Serwer odbiera i parsuje wiadomości od klienta, weryfikując poprawność danyc
 
 ### Podjete decyzje
 
-Ze wzgledu na potrzebę przedstawienia zarówno wyników działania pętli jak i zbadania dokładnie największego pakietu, istnieją dwa tryby działania naszego zadania.
+Ze wzgledu na potrzebę przedstawienia zarówno wyników działania stopniowego zwiększania wielkości datagramu jak i zbadania dokładnie największego pakietu, zdecydowaliśmy się na wprowadzenie dwóch trybów działania programu. Poza możliwością uruchomienia pętli, chcieliśmy mieć możliwość testowania programu dla pojedynczych pakietów.
 
 #### Tryb loop
 
@@ -66,4 +66,29 @@ Wykres uzyskany na podstawie testu na serwerze bigubu:
 
 ### Eksperymentalne sprawdzenie maksymalnego rozmiaru datagramu
 
-Test został przeprowadzony uruchamiając klient i serwer przez polecenie `TASK=loop BUF=65500 docker compose up --build`, przy zmienianiu parametru BUF. Program został uruchomiony zaczynając od wielkości bufora = 65500, gdyż był to największy poprawnie odebrany datagram przy testowaniu w pętli.
+Test został przeprowadzony uruchamiając klient i serwer przez polecenie `TASK=loop BUF=65500 INCR=1 docker compose up --build`, przy zmienianiu parametru BUF. Program został uruchomiony zaczynając od wielkości bufora = 65500, gdyż był to największy poprawnie odebrany datagram przy testowaniu w pętli. Parametr incr = 1 sprawia, że będzie wielkość bufora będzie się zwiększala o 1B w każdej iteracji.
+
+Wynik uzyskany testując lokalnie:
+
+```bash
+z31_client  | Connected to server 172.21.31.2:8080
+z31_client  | Payload size;Datagram size;Delta time
+z31_client  | 65500;65508;1531.000000
+z31_client  | 65501;65509;1320.000000
+z31_client  | 65502;65510;1862.000000
+z31_client  | 65503;65511;1596.000000
+z31_client  | 65504;65512;1547.000000
+z31_client  | 65505;65513;1746.000000
+z31_client  | 65506;65514;1835.000000
+z31_client  | 65507;65515;2126.000000
+z31_client  | Error in send and recieve
+z31_client  | Ending client...
+z31_client  | Error sending data: Message too long
+z31_client  | Error when sending message: Invalid argument
+```
+
+Największy rozmiar bufora, dla którego otrzymano poprawną odpowiedź od serwera to: 65507 (rozmiar datagramu: 65515). Ta wielkość wynika z maksymalnej wielkości pakietu IPv4, która jest ograniczona wielkością pola `Total Length` pakietu IPv4. Pole to ma 16 bitów, przez to największy rozmiar pakietu to 65535. Nagłówek pakietu IPv4 sam w sobie zajmuje conajmniej 20B, co pozostawia maksymalnie 65515 na datagram UDP. Nagłówek datagramu UDP zajmuje z kolei 8B, co pozostawia 65507 na wiadomość.
+
+Wynik uzyskany testując na bigubu:
+
+Wynik został zweryfikowany ponownie wysyłając pakiety o wielkościach bufora ... i ... przy użyciu polecenia `TASK=single BUF=65500 docker compose up --build`
