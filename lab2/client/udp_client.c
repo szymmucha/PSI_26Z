@@ -10,6 +10,8 @@
 #include <sys/time.h>
 #include <stdlib.h>
 
+#define FILL_CHAR 'j'
+
 int udp_client_start(const char* server_ip, int port, time_t timeout_s) {
     int sock = socket(AF_INET, SOCK_DGRAM, 0);
     if (sock == -1) {
@@ -102,7 +104,7 @@ int prepare_message(size_t buffer_size, void* buffer, int sequence) {
         return -1;
     }
 
-    memset((char*)buffer + header_len, 'j', buffer_size - header_len);
+    memset((char*)buffer + header_len, FILL_CHAR, buffer_size - header_len);
 
     return 0;
 }

@@ -23,6 +23,16 @@ wyniki na wykresie.
 
 ## Opis rozwiązania
 
+### Klient
+
+Klient wysyła wiadomość w formacie: `timestamp|numer_sekwencji|FILL_CHAR`, gdzie FILL_CHAR to stała zdefiniowana w pliku `udp_client.c`. FILL_CHAR dopełnia bufor do końca jego długości.
+
+Po odebraniu wiadomości od serwera klient weryfikuje, czy uzyskany w niej numer sekwencji zgadza się z wyslanym przedtem numerem.
+
+### Serwer
+
+Serwer odbiera i parsuje wiadomości od klienta, weryfikując poprawność danych. Sprawdzane jest czy timestamp i numer sekwencji są poprawnymi intami i czy pozostałe znaki zgadzają się z symbolem `RECV_CHAR` zdefiniowanym jako stała w `udp_server.py`. Serwer wysyła odpowiedź w formacie `OK|numer_sekwencji`, gdzie numer sekwencji pochodzi z wiadomości otrzymanej przez klienta.
+
 ## Napotkane problemy
 
 Nie natrafiliśmy na żadne problemy podczas wykonywania zadania
@@ -32,6 +42,10 @@ Nie natrafiliśmy na żadne problemy podczas wykonywania zadania
 - Serwer nasłuchuje na 172.21.31.2:8080
 - Interfejs sieciowy dla dockera: z31_network
 
-## Opis testowania
+## Testowanie
 
-### Opis testów
+### Wysyłanie datagramów z przyrastającą wielkością
+
+Test został przeprowadzany poprzez uruchomienie serwera i klienta poprzez polecenie `docker compose up --build`.
+
+### Eksperymentalne sprawdzenie maksymalnego rozmiaru datagramu
