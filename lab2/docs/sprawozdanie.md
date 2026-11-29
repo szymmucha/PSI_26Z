@@ -63,7 +63,7 @@ Trudnością w zadaniu było skonfigurowanie dockera, aby przy wywolaniu komendy
 Test został przeprowadzany poprzez uruchomienie serwera i klienta poprzez polecenie `TASK=loop docker compose up --build --no-log-prefix > data.txt 2>&1`. Wynik działania został przekierowany do pliku `data.txt` w celu ułatwienia stworzenia wykresu na podstawie danych. Opcja `--no-log-prefix` została użyta aby ograniczyć logi przeszkadzające w wydobyciu danych do wykresu.
 
 Wykres uzyskany na podstawie testu na serwerze bigubu:
-(wykres)[wykres.png]
+[wykres](wykres.png)
 
 Maksymalny rozmiar wysłanego i otrzymanego pakietu to 65500B
 
