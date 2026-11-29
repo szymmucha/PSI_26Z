@@ -8,6 +8,7 @@
 #include <netinet/in.h>
 #include <time.h>
 #include <sys/time.h>
+#include <stdlib.h>
 
 int udp_client_start(const char* server_ip, int port, time_t timeout_s) {
     int sock = socket(AF_INET, SOCK_DGRAM, 0);
@@ -100,4 +101,23 @@ int prepare_message(size_t buffer_size, void* buffer, int sequence) {
     memset((char*)buffer + header_len, 'j', buffer_size - header_len);
 
     return 0;
+}
+
+long parse_response(size_t buffer_size, void* buffer){
+    if(buffer_size <= 0){
+        printf("Buffer size can't be 0 or smaller");
+        return -1;
+    }
+
+    ((char*)buffer)[buffer_size - 1] = '\0';
+
+    char* number_end;
+    long sequence = strtol((char*)buffer + 3, &number_end, 10);
+
+    if(sequence < 0){
+        printf("Error when parsing server's response");
+        return -1;
+    }
+
+    return sequence;
 }

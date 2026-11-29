@@ -62,7 +62,13 @@ int main(int argc, char *argv[])
             printf("Server responded with an invalid response");
             break;
         }
-        printf("Succesfully received data from server");
+
+        long recieved_sequence = parse_response(RESPONSE_BUFSIZE, response_buf);
+        if(recieved_sequence == (long)sequence) {
+        printf("Buffer of size %ld bytes: success\n", buffer_size);
+        } else {
+            printf("Buffer of size %ld bytes: failed\n", buffer_size);
+        }
 
         free(buf);
 
