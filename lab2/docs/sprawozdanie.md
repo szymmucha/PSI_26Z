@@ -60,9 +60,20 @@ Trudnością w zadaniu było skonfigurowanie dockera, aby przy wywolaniu komendy
 
 ### Wysyłanie datagramów z przyrastającą wielkością
 
-Test został przeprowadzany poprzez uruchomienie serwera i klienta poprzez polecenie `TASK=loop docker compose up --build --no-log-prefix > data.txt 2>&1`. Wynik dziania został przekierowany do pliku `data.txt` w celu ułatwienia stworzenia wykresu na podstawie danych. Opcja `--no-log-prefix` została użyta aby ograniczyć logi przeszkadzające w wydobyciu danych do wykresu.
+Test został przeprowadzany poprzez uruchomienie serwera i klienta poprzez polecenie `TASK=loop docker compose up --build --no-log-prefix > data.txt 2>&1`. Wynik działania został przekierowany do pliku `data.txt` w celu ułatwienia stworzenia wykresu na podstawie danych. Opcja `--no-log-prefix` została użyta aby ograniczyć logi przeszkadzające w wydobyciu danych do wykresu.
 
 Wykres uzyskany na podstawie testu na serwerze bigubu:
+(wykres)[wykres.png]
+
+Maksymalny rozmiar wysłanego i otrzymanego pakietu to 65500B
+
+```bash
+65500;65508;2412.000000
+Error in send and recieve
+Ending client...
+Error sending data: Message too long
+Error when sending message: Invalid argument
+```
 
 ### Eksperymentalne sprawdzenie maksymalnego rozmiaru datagramu
 
@@ -107,4 +118,30 @@ z31_client  | Error sending data: Message too long
 z31_client  | Error when sending message: Invalid argument
 ```
 
-Wynik został zweryfikowany ponownie wysyłając pakiety o wielkościach bufora 65507 i 65508 przy użyciu polecenia `TASK=single BUF=65500 docker compose up --build`
+Otrzymane wyniki na serwerze bigubu, dotyczące maksymalnego rozmiaru bufora są takie same jak przy testowaniu lokalnym. 
+
+Wynik został zweryfikowany ponownie wysyłając pakiety o wielkościach bufora 65507B i 65508B przy użyciu polecenia `TASK=single BUF=65500 docker compose up --build`
+
+```bash
+TASK=single BUF=65507 docker compose up --build
+```
+
+```bash
+z31_client  | Connected to server 172.21.31.2:8080
+z31_client  | Received valid response for payload: 65507 B, datagram 65515 B
+z31_client  | Response time: 3450.000000
+z31_client  | Ending client...
+```
+
+```bash
+TASK=single BUF=65508 docker compose up --build
+```
+
+```bash
+z31_client  | Connected to server 172.21.31.2:8080
+z31_client  | Error in send and recieve
+z31_client  | Ending client...
+z31_client  | Error sending data: Message too long
+z31_client  | Error when sending message: Invalid argument
+```
+
