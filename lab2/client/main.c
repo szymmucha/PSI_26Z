@@ -85,6 +85,9 @@ int main(int argc, char *argv[])
 
     int sequence = 0;
     double delta_time = 0;
+
+    printf("Payload size;Datagram size;Delta time\n");
+
     while(buffer_size <= MAX_SIZE){
         int valid_response = send_recieve(serverfd, response_buf, buffer_size, sequence, &delta_time);
 
@@ -93,7 +96,8 @@ int main(int argc, char *argv[])
             break;
         }
 
-        printf("%ld;%f\n", buffer_size, delta_time);
+        size_t datagram_size = buffer_size + 8;
+        printf("%ld;%ld;%f\n", buffer_size, datagram_size, delta_time);
         sequence++;
         buffer_size+=100;
 

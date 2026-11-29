@@ -46,8 +46,10 @@ Nie natrafiliśmy na żadne problemy podczas wykonywania zadania
 
 ### Wysyłanie datagramów z przyrastającą wielkością
 
-Test został przeprowadzany poprzez uruchomienie serwera i klienta poprzez polecenie `docker compose up --build --no-log-prefix > data.txt 2>&1`. Wynik dziania został przekierowany do pliku data.txt w celu ułatwienia stworzenia wykresu na podstawie danych.
+Test został przeprowadzany poprzez uruchomienie serwera i klienta poprzez polecenie `docker compose up --build --no-log-prefix > data.txt 2>&1`. Wynik dziania został przekierowany do pliku `data.txt` w celu ułatwienia stworzenia wykresu na podstawie danych. Opcja `--no-log-prefix` została użyta aby ograniczyć logi przeszkadzające w wydobyciu danych do wykresu.
 
-Po poprawnym wysłaniu datagramu i odebraniu odpowiedzi od serwera, klient loguje czas zmierzony od wysłania do odebrania wiadomości w formacie: `wielkość bufora;czas`, gdzie wielkość bufora to wielkość wysłanego przez klienta datagramu.
+Po poprawnym wysłaniu datagramu i odebraniu odpowiedzi od serwera, klient loguje czas zmierzony od wysłania do odebrania wiadomości w formacie csv. Pojedynczy wpis wygląda w następujący sposób: `wielkość bufora;wielkość datagramu;czas`. Wielkość bufora jest wielkością wysyłanego po stronie klienta bufora danych, a wielkość datagramu bierze pod uwagę wielkość nagłówka UDP i jest równa wielkość bufora + 8.
+
+Wykres uzyskany na podstawie testu na serwerze bigubu:
 
 ### Eksperymentalne sprawdzenie maksymalnego rozmiaru datagramu
