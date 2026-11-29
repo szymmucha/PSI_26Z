@@ -61,21 +61,7 @@ int send_recieve(int serverfd, void* response_buf, size_t msg_buffer_size, int s
     return (recieved_sequence == (long)sequence);
 }
 
-int main(int argc, char *argv[])
-{
-    const char* server_ip = argc >= 2 ? argv[1] : DEFAULT_IP;
-    int port = argc >= 3 ? atoi(argv[2]) : DEFAULT_PORT;
-
-    time_t timeout = 10;
-
-    int serverfd = udp_client_start(server_ip, port, timeout);
-    if (serverfd == -1) {
-        return -1;
-    }
-
-    printf("Connected to server %s:%d\n", server_ip, port);
-    fflush(stdout);
-
+int increasing_buf_size_loop(int serverfd){
     size_t buffer_size = 100;
     uint8_t *response_buf = malloc(RESPONSE_BUFSIZE);
     if(response_buf == NULL){
@@ -106,4 +92,33 @@ int main(int argc, char *argv[])
     free(response_buf);
     close(serverfd);
     printf("Ending client...\n");
+    return 0;
 }
+
+int single_datagram(int serverfd){
+    return 0;
+}
+
+int main(int argc, char *argv[])
+{
+    const char* server_ip = argc >= 3 ? argv[2] : DEFAULT_IP;
+    int port = argc >= 4 ? atoi(argv[3]) : DEFAULT_PORT;
+
+    time_t timeout = 10;
+
+    int serverfd = udp_client_start(server_ip, port, timeout);
+    if (serverfd == -1) {
+        return -1;
+    }
+
+    printf("Connected to server %s:%d\n", server_ip, port);
+    fflush(stdout);
+
+    if(strcmp(argv[1], "loop") == 0){
+        increasing_buf_size_loop(serverfd);
+    }else{
+        single_datagram(serverfd);
+    }
+
+}
+

@@ -33,9 +33,23 @@ Po odebraniu wiadomości od serwera klient weryfikuje, czy uzyskany w niej numer
 
 Serwer odbiera i parsuje wiadomości od klienta, weryfikując poprawność danych. Sprawdzane jest czy timestamp i numer sekwencji są poprawnymi intami i czy pozostałe znaki zgadzają się z symbolem `RECV_CHAR` zdefiniowanym jako stała w `udp_server.py`. Serwer wysyła odpowiedź w formacie `OK|numer_sekwencji`, gdzie numer sekwencji pochodzi z wiadomości otrzymanej przez klienta.
 
+### Podjete decyzje
+
+Ze wzgledu na potrzebę przedstawienia zarówno wyników działania pętli jak i zbadania dokładnie największego pakietu, istnieją dwa tryby działania naszego zadania.
+
+#### Tryb loop
+
+Tryb `loop` uruchamia pętle zwiększającą wielkość wysyłanego bufora o 100 zaczynając od wielkości 100. Po poprawnym wysłaniu datagramu i odebraniu odpowiedzi od serwera, klient loguje czas zmierzony od wysłania do odebrania wiadomości w formacie csv. Pojedynczy wpis wygląda w następujący sposób: `wielkość bufora;wielkość datagramu;czas`. Wielkość bufora jest wielkością wysyłanego po stronie klienta bufora danych, a wielkość datagramu bierze pod uwagę wielkość nagłówka UDP i jest równa wielkość bufora + 8.
+
+#### Tryb single
+
+Tryb `single` pyta się użytkownika o podanie w konsoli o wielkość bufora do wysłania do serwera. Program informuje o poprawnym odebraniu odpowiedzi od serwera i podaje czas od wysłania wiadomości do otrzymania odpowiedzi.
+
+Detale dotyczące uruchomienia programu z różnymi opcjami znajdują się w [README.md](../../README.md#laboratorium-2-1)
+
 ## Napotkane problemy
 
-Nie natrafiliśmy na żadne problemy podczas wykonywania zadania
+Trudnością w zadaniu było skonfigurowanie dockera, aby przy wywolaniu komendy docker compose up --build można było bezproblemowo podawać różne arumenty, gdyż nie mamy dużego doświadczenia z dockerem.
 
 ## Opis konfiguracji testowej
 
@@ -47,8 +61,6 @@ Nie natrafiliśmy na żadne problemy podczas wykonywania zadania
 ### Wysyłanie datagramów z przyrastającą wielkością
 
 Test został przeprowadzany poprzez uruchomienie serwera i klienta poprzez polecenie `docker compose up --build --no-log-prefix > data.txt 2>&1`. Wynik dziania został przekierowany do pliku `data.txt` w celu ułatwienia stworzenia wykresu na podstawie danych. Opcja `--no-log-prefix` została użyta aby ograniczyć logi przeszkadzające w wydobyciu danych do wykresu.
-
-Po poprawnym wysłaniu datagramu i odebraniu odpowiedzi od serwera, klient loguje czas zmierzony od wysłania do odebrania wiadomości w formacie csv. Pojedynczy wpis wygląda w następujący sposób: `wielkość bufora;wielkość datagramu;czas`. Wielkość bufora jest wielkością wysyłanego po stronie klienta bufora danych, a wielkość datagramu bierze pod uwagę wielkość nagłówka UDP i jest równa wielkość bufora + 8.
 
 Wykres uzyskany na podstawie testu na serwerze bigubu:
 
