@@ -90,5 +90,21 @@ z31_client  | Error when sending message: Invalid argument
 Największy rozmiar bufora, dla którego otrzymano poprawną odpowiedź od serwera to: 65507 (rozmiar datagramu: 65515). Ta wielkość wynika z maksymalnej wielkości pakietu IPv4, która jest ograniczona wielkością pola `Total Length` pakietu IPv4. Pole to ma 16 bitów, przez to największy rozmiar pakietu to 65535. Nagłówek pakietu IPv4 sam w sobie zajmuje conajmniej 20B, co pozostawia maksymalnie 65515 na datagram UDP. Nagłówek datagramu UDP zajmuje z kolei 8B, co pozostawia 65507 na wiadomość.
 
 Wynik uzyskany testując na bigubu:
+```bash
+z31_client  | Connected to server 172.21.31.2:8080
+z31_client  | Payload size;Datagram size;Delta time
+z31_client  | 65500;65508;2648.000000
+z31_client  | 65501;65509;2375.000000
+z31_client  | 65502;65510;2542.000000
+z31_client  | 65503;65511;2414.000000
+z31_client  | 65504;65512;2310.000000
+z31_client  | 65505;65513;2547.000000
+z31_client  | 65506;65514;2164.000000
+z31_client  | 65507;65515;2121.000000
+z31_client  | Error in send and recieve
+z31_client  | Ending client...
+z31_client  | Error sending data: Message too long
+z31_client  | Error when sending message: Invalid argument
+```
 
-Wynik został zweryfikowany ponownie wysyłając pakiety o wielkościach bufora ... i ... przy użyciu polecenia `TASK=single BUF=65500 docker compose up --build`
+Wynik został zweryfikowany ponownie wysyłając pakiety o wielkościach bufora 65507 i 65508 przy użyciu polecenia `TASK=single BUF=65500 docker compose up --build`
