@@ -77,7 +77,11 @@ int udp_recv(int sock, size_t buffer_size, void* buffer) {
     size = recv(sock, buffer, buffer_size, 0);
     } while(size == -1 && errno == EINTR);
 
-    if (size == -1){
+    if (size < 0){
+        if(errno == EAGAIN || errno ==  EWOULDBLOCK){
+            perror("Timeout on socket");
+            return -1;
+        }
         perror("Error recieving data");
         return -1;
     }

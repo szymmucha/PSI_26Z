@@ -11,7 +11,7 @@
 #define DEFAULT_IP "172.21.31.2"
 #define DEFAULT_PORT 8080
 #define RESPONSE_BUFSIZE 200
-#define MAX_SIZE 65535
+#define MAX_SIZE 70000
 #define TIMEOUT 10
 
 int main(int argc, char *argv[])
@@ -79,4 +79,5 @@ int main(int argc, char *argv[])
 
     free(response_buf);
     close(serverfd);
+    printf("Ending client...");
 }

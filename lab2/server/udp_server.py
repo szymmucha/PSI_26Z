@@ -2,7 +2,7 @@ import socket
 import sys
 
 HOST="0.0.0.0"
-BUFSIZE = 65535 #max size of ipv4 packet
+BUFSIZE = 70000
 RECV_CHAR = 'j'
 
 def udp_server_start(port: int) -> socket.socket:
