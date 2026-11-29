@@ -95,12 +95,12 @@ int prepare_message(size_t buffer_size, void* buffer, int sequence) {
     int header_len = snprintf(buffer, buffer_size, "%d|%d|",(int)time(NULL) ,sequence);
 
     if(header_len < 0){
-        printf("Error writing to buffer");
+        printf("Error writing to buffer\n");
         return -1;
     }
 
     if((size_t)header_len > buffer_size){
-        printf("Header is bigger than the buffer");
+        printf("Header is bigger than the buffer\n");
         return -1;
     }
 

@@ -1,4 +1,4 @@
-# Sprawozdanie PSI LAB 1
+# Sprawozdanie PSI LAB 2
 
 ## Skład zespołu
 
@@ -39,17 +39,17 @@ Ze wzgledu na potrzebę przedstawienia zarówno wyników działania pętli jak i
 
 #### Tryb loop
 
-Tryb `loop` uruchamia pętle zwiększającą wielkość wysyłanego bufora o 100 zaczynając od wielkości 100. Po poprawnym wysłaniu datagramu i odebraniu odpowiedzi od serwera, klient loguje czas zmierzony od wysłania do odebrania wiadomości w formacie csv. Pojedynczy wpis wygląda w następujący sposób: `wielkość bufora;wielkość datagramu;czas`. Wielkość bufora jest wielkością wysyłanego po stronie klienta bufora danych, a wielkość datagramu bierze pod uwagę wielkość nagłówka UDP i jest równa wielkość bufora + 8.
+Tryb `loop` uruchamia pętle zwiększającą wielkość wysyłanego bufora o 100 zaczynając od wielkości zadanej przez parametr wywołania kontenera `BUF`. Po poprawnym wysłaniu datagramu i odebraniu odpowiedzi od serwera, klient loguje czas zmierzony od wysłania do odebrania wiadomości w formacie csv. Pojedynczy wpis wygląda w następujący sposób: `wielkość bufora;wielkość datagramu;czas`. Wielkość bufora jest wielkością wysyłanego po stronie klienta bufora danych, a wielkość datagramu bierze pod uwagę wielkość nagłówka UDP i jest równa wielkość bufora + 8.
 
 #### Tryb single
 
-Tryb `single` pyta się użytkownika o podanie w konsoli o wielkość bufora do wysłania do serwera. Program informuje o poprawnym odebraniu odpowiedzi od serwera i podaje czas od wysłania wiadomości do otrzymania odpowiedzi.
+Tryb `single` wysyła pojedynczy datagram używający wielkości bufora zadanej przez parametr wywołania kontenera `BUF`. Program informuje o poprawnym odebraniu odpowiedzi od serwera i podaje czas od wysłania wiadomości do otrzymania odpowiedzi.
 
-Detale dotyczące uruchomienia programu z różnymi opcjami znajdują się w [README.md](../../README.md#laboratorium-2-1)
+Detale dotyczące uruchomienia programu z różnymi opcjami znajdują się w [README.md](../../README.md#laboratorium-2-1).
 
 ## Napotkane problemy
 
-Trudnością w zadaniu było skonfigurowanie dockera, aby przy wywolaniu komendy docker compose up --build można było bezproblemowo podawać różne arumenty, gdyż nie mamy dużego doświadczenia z dockerem.
+Trudnością w zadaniu było skonfigurowanie dockera, aby przy wywolaniu komendy docker compose up --build można było bezproblemowo podawać różne arumenty podczas wywołania programu i przyjmować input użytkownika z konsoli.
 
 ## Opis konfiguracji testowej
 
@@ -60,8 +60,10 @@ Trudnością w zadaniu było skonfigurowanie dockera, aby przy wywolaniu komendy
 
 ### Wysyłanie datagramów z przyrastającą wielkością
 
-Test został przeprowadzany poprzez uruchomienie serwera i klienta poprzez polecenie `docker compose up --build --no-log-prefix > data.txt 2>&1`. Wynik dziania został przekierowany do pliku `data.txt` w celu ułatwienia stworzenia wykresu na podstawie danych. Opcja `--no-log-prefix` została użyta aby ograniczyć logi przeszkadzające w wydobyciu danych do wykresu.
+Test został przeprowadzany poprzez uruchomienie serwera i klienta poprzez polecenie `TASK=loop docker compose up --build --no-log-prefix > data.txt 2>&1`. Wynik dziania został przekierowany do pliku `data.txt` w celu ułatwienia stworzenia wykresu na podstawie danych. Opcja `--no-log-prefix` została użyta aby ograniczyć logi przeszkadzające w wydobyciu danych do wykresu.
 
 Wykres uzyskany na podstawie testu na serwerze bigubu:
 
 ### Eksperymentalne sprawdzenie maksymalnego rozmiaru datagramu
+
+Test został przeprowadzony uruchamiając klient i serwer przez polecenie `TASK=loop BUF=65500 docker compose up --build`, przy zmienianiu parametru BUF. Program został uruchomiony zaczynając od wielkości bufora = 65500, gdyż był to największy poprawnie odebrany datagram przy testowaniu w pętli.

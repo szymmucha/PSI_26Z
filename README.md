@@ -51,31 +51,26 @@ $env:TASK="loop"
 docker compose up --build
 ```
 
-Aby uruchomić program laboratorium 2 trzeba wejść do folderu odpowiedniego laboratorium i wpisać:
-
-```bash
-docker compose up --build
-```
-
-Aby uruchomić wysyłanie pojedynczego pakietu o zadanej wielkości payloadu:
+Aby uruchomić wysyłanie pojedynczego pakietu o zadanej wielkości payloadu (poniżej zadana wielkość to 200):
 
 #### Linux
 
 ```bash
-TASK=single docker compose up --build
+TASK=single BUF=200 docker compose up --build
 ```
 
 #### Windows (używając Powershella)
 
 ```bash
 $env:TASK="single"
+$env:BUF="200"
 docker compose up --build
 ```
 
-W przypadku braku podania argumentu `TASK` zostanie uruchomione zadanie wysyłające pojedynczy pakiet. Do obu zadań można przekazać opcjonalny argument IP i PORT.
+W przypadku braku podania argumentu `TASK` zostanie uruchomione zadanie wysyłające pojedynczy pakiet. Do obu zadań można przekazać argumenty BUF, IP i PORT. W przypadku trybu `loop` `BUF` oznacza począkową wielkość bufora, od której ropoczonie działanie pętla.
 
 Przykład:
 
 ```bash
-IP=172.21.31.2 PORT=8080 docker compose up --build
+BUF=300 IP=172.21.31.2 PORT=8080 docker compose up --build
 ```

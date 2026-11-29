@@ -16,7 +16,8 @@ services:
     networks:
       - z31_network
     restart: on-failure
-    command: ["${TASK:-single}", "${IP:-172.21.31.2}", "${PORT:-8080}"]
+    command:
+      ["${TASK:-single}", "${BUF:-100}", "${IP:-172.21.31.2}", "${PORT:-8080}"]
 
 networks:
   z31_network:
